@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kesar &amp; Crumb — Artisan Indian Cake Studio</title>
+  <meta name="description" content="Order handcrafted eggless, fusion, and bespoke celebration cakes across India. Customise flavours, weights, tiers, messages, and upload your own cake photos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Strip -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>Same-Day &amp; Midnight Delivery across 9 Indian Cities</span>
+      <span class="dot-sep" aria-hidden="true">•</span>
+      <span>100% Eggless &amp; Jain Options Available</span>
+      <span class="dot-sep hide-sm" aria-hidden="true">•</span>
+      <span class="hide-sm">Use code <strong>MITHAS10</strong> for 10% off your celebration cake</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Kesar and Crumb Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M18 9C16 12.5 14 14.5 14 17.5C14 19.7 15.8 21.5 18 21.5C20.2 21.5 22 19.7 22 17.5C22 14.5 20 12.5 18 9Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M10 24.5H26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12.5 27H23.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Kesar &amp; Crumb</strong>
+          <small>Artisan Patisserie · India</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#menu">Cakes</a>
+        <a href="#custom-studio">Custom Studio</a>
+        <a href="#upload-studio">Upload Photos</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#delivery">Delivery</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="location-pill" id="locationPill" type="button" title="Select delivery city or pincode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+          <span id="selectedCityLabel">Mumbai</span>
+        </button>
+
+        <button class="icon-btn owner-toggle" id="ownerModeBtn" type="button" title="Toggle Quick Photo Upload Mode on Cake Cards" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 16l4-4 3 3 5-5 4 4"/>
+            <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+          </svg>
+          <span class="owner-toggle-label hide-lg">Edit Photos</span>
+        </button>
+
+        <button class="cart-btn" id="openCartBtn" type="button" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 8h12l1.2 11a2 2 0 0 1-2 2.2H6.8a2 2 0 0 1-2-2.2L6 8Z"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#menu">Cakes Menu</a>
+      <a href="#custom-studio">Custom Cake Studio</a>
+      <a href="#upload-studio">Upload Cake Photos</a>
+      <a href="#gallery">Studio Gallery</a>
+      <a href="#delivery">Delivery &amp; Pincode</a>
+      <a href="#reviews">Customer Reviews</a>
+    </div>
+  </header>
+
+  <!-- Owner Mode Helper Banner (visible only when Edit Photos Mode is active) -->
+  <div class="owner-banner" id="ownerBanner" hidden>
+    <div class="container owner-banner-inner">
+      <span><strong>Photo Edit Mode Active:</strong> Click the camera icon on the Hero image or any cake card to upload a replacement photo from your device. Changes save automatically in this browser.</span>
+      <button type="button" class="btn btn-sm btn-light" id="exitOwnerModeBtn">Done Editing</button>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="veg-dot-icon" aria-hidden="true"></span>
+            Handcrafted in India · Separate Eggless Ovens
+          </div>
+          <h1>Celebrations Baked the <em>Indian</em> Way.</h1>
+          <p class="hero-subtitle">
+            From Kashmiri saffron Rasmalai to glossy Belgian truffle, every cake is freshly baked to order. Choose your weight, sponge, sweetness, message, and delivery slot—or upload your own cake inspiration.
+          </p>
+          <div class="hero-ctas">
+            <a href="#menu" class="btn btn-primary btn-lg">Explore Signature Cakes</a>
+            <a href="#custom-studio" class="btn btn-outline btn-lg">Build Custom Cake</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item">
+              <strong>4.9 ★</strong>
+              <span>12,400+ Indian Orders</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <strong>2-Hr &amp; Midnight</strong>
+              <span>Cold-Chain Delivery</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <strong>FSSAI Certified</strong>
+              <span>100% Eggless &amp; Jain</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-frame">
+            <img src="assets/hero-cake.jpg" alt="Saffron pistachio and rose celebration cake with gold leaf" id="heroImage" />
+            <label class="photo-swap-overlay hero-swap-btn" for="heroPhotoInput" title="Upload your own hero banner cake photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 8h3l2-2h6l2 2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/>
+                <circle cx="12" cy="13" r="3.5"/>
+              </svg>
+              <span>Replace Hero Photo</span>
+              <input type="file" id="heroPhotoInput" accept="image/*" hidden />
+            </label>
+          </div>
+          <button class="hero-floating-card" id="heroBestsellerBtn" type="button">
+            <span class="floating-badge">Chef's Bestseller</span>
+            <strong>Shahi Rasmalai Kesar Cake</strong>
+            <span class="floating-meta">Eggless · Starts at <b>₹999</b> →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Occasions Quick Strip -->
+    <section class="occasions-strip" id="occasions">
+      <div class="container">
+        <div class="occasions-header">
+          <span class="section-kicker">Shop by Occasion</span>
+          <span class="occasions-hint">Tap to filter cakes crafted for every Indian celebration</span>
+        </div>
+        <div class="occasion-chips" id="occasionChips">
+          <button class="occasion-chip active" data-occasion="all" type="button">All Occasions</button>
+          <button class="occasion-chip" data-occasion="Birthday" type="button">🎂 Birthday</button>
+          <button class="occasion-chip" data-occasion="Anniversary" type="button">💍 Anniversary</button>
+          <button class="occasion-chip" data-occasion="Festive" type="button">🪔 Diwali &amp; Festive</button>
+          <button class="occasion-chip" data-occasion="Wedding" type="button">✨ Shaadi &amp; Engagement</button>
+          <button class="occasion-chip" data-occasion="Gifting" type="button">🎁 Rakhi &amp; Gifting</button>
+          <button class="occasion-chip" data-occasion="Midnight" type="button">🌙 Midnight Surprise</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Menu Catalog -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Fresh From Our Ovens</span>
+            <h2>Signature &amp; Indian Fusion Cakes</h2>
+          </div>
+          <div class="head-meta">
+            <span id="catalogCountLabel">Showing 6 cakes</span>
+            <a href="#upload-studio" class="text-link">+ Upload a new cake photo</a>
+          </div>
+        </div>
+
+        <!-- Filters Toolbar -->
+        <div class="filter-bar">
+          <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Cake categories">
+            <button class="cat-tab active" data-category="All" role="tab" type="button">All Cakes</button>
+            <button class="cat-tab" data-category="Indian Fusion" role="tab" type="button">Indian Fusion</button>
+            <button class="cat-tab" data-category="Chocolate & Truffle" role="tab" type="button">Red Velvet &amp; Cocoa</button>
+            <button class="cat-tab" data-category="Fruit & Fresh Cream" role="tab" type="button">Fruit &amp; Cream</button>
+            <button class="cat-tab" data-category="Celebration Tiers" role="tab" type="button">Tiered Cakes</button>
+            <button class="cat-tab" data-category="Uploaded" role="tab" type="button">Your Uploads</button>
+          </div>
+
+          <div class="filter-controls">
+            <label class="search-field" aria-label="Search cakes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20l-3.5-3.5"/>
+              </svg>
+              <input type="search" id="menuSearch" placeholder="Search rasmalai, mango..." />
+            </label>
+
+            <button class="eggless-toggle" id="egglessOnlyBtn" type="button" aria-pressed="false">
+              <span class="veg-dot-icon" aria-hidden="true"></span>
+              Eggless Only
+            </button>
+
+            <select id="sortSelect" class="select-pill" aria-label="Sort cakes">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="cake-grid" id="cakeGrid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="menuEmptyState" hidden>
+          <h3>No matching cakes found</h3>
+          <p>Try clearing your search or filters, or upload your own cake design below.</p>
+          <button class="btn btn-outline" id="resetFiltersBtn" type="button">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bespoke Custom Cake Studio -->
+    <section class="section studio-section" id="custom-studio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Bespoke Cake Configurator</span>
+            <h2>Design Your Custom Cake</h2>
+            <p class="section-sub">Craft every layer to match your celebration. Live preview &amp; instant INR pricing update as you customise.</p>
+          </div>
+          <span class="demo-pill">Instant Estimate · INR (₹)</span>
+        </div>
+
+        <div class="studio-layout">
+          <!-- Sticky Live Preview Column -->
+          <div class="studio-preview-col">
+            <div class="preview-card">
+              <div class="preview-stage">
+                <div class="preview-badges">
+                  <span class="preview-badge" id="previewDietBadge"><span class="veg-dot-icon"></span> 100% Eggless</span>
+                  <span class="preview-badge subtle" id="previewWeightBadge">1 kg · 1 Tier</span>
+                </div>
+
+                <!-- Interactive Dynamic Layered Cake Illustration -->
+                <div class="cake-visualizer" id="cakeVisualizer" aria-live="polite">
+                  <div class="cake-stand-wrap shape-round" id="cakeModel">
+                    <div class="cake-tiers" id="cakeTiers"></div>
+                    <div class="cake-plate"></div>
+                  </div>
+                  <div class="cake-plaque" id="cakePlaque">Happy Birthday!</div>
+                </div>
+
+                <!-- Uploaded customer reference thumbnail inside preview -->
+                <div class="ref-preview-strip" id="studioRefPreviewStrip" hidden>
+                  <img id="studioRefThumb" alt="Uploaded cake design reference" />
+                  <div>
+                    <strong>Reference Photo Attached</strong>
+                    <small id="studioRefName">design.jpg</small>
+                  </div>
+                  <button type="button" class="link-danger" id="removeStudioRefBtn">Remove</button>
+                </div>
+              </div>
+
+              <div class="preview-summary">
+                <div class="summary-specs" id="studioSummarySpecs"></div>
+                <div class="price-breakdown">
+                  <div class="price-row"><span>Base Cake (<span id="pbWeight">1 kg</span>)</span><span id="pbBase">₹1,399</span></div>
+                  <div class="price-row"><span>Customisations &amp; Add-ons</span><span id="pbExtras">₹0</span></div>
+                  <div class="price-row"><span>Delivery Slot</span><span id="pbDelivery">Free</span></div>
+                  <div class="price-row total">
+                    <span>Estimated Total <small>(incl. 5% GST)</small></span>
+                    <strong id="pbTotal">₹1,469</strong>
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-lg btn-block" id="addCustomCakeBtn" type="button">
+                  Add Custom Cake to Bag — <span id="addCustomCakePrice">₹1,469</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Column -->
+          <div class="studio-controls-col">
+            <!-- Step 1: Dietary & Size -->
+            <div class="control-group">
+              <div class="control-head">
+                <span class="step-num">01</span>
+                <h3>Dietary Preference &amp; Weight</h3>
+              </div>
+              <div class="pill-grid" id="csDietGroup">
+                <button type="button" class="choice-pill active" data-diet="Eggless"><span class="veg-dot-icon"></span> 100% Eggless</button>
+                <button type="button" class="choice-pill" data-diet="Jain Special"><span class="veg-dot-icon"></span> Jain Special (+₹120)</button>
+                <button type="button" class="choice-pill" data-diet="Sugar-Free"><span class="veg-dot-icon"></span> Sugar-Free (+₹180)</button>
+                <button type="button" class="choice-pill" data-diet="With Egg"><span class="nonveg-dot-icon"></span> Classic (With Egg)</button>
+              </div>
+
+              <div class="sub-row">
+                <label class="field-label">Weight</label>
+                <div class="chip-row" id="csWeightGroup">
+                  <button type="button" class="choice-chip" data-weight="0.5">0.5 kg</button>
+                  <button type="button" class="choice-chip active" data-weight="1">1 kg</button>
+                  <button type="button" class="choice-chip" data-weight="1.5">1.5 kg</button>
+                  <button type="button" class="choice-chip" data-weight="2">2 kg</button>
+                  <button type="button" class="choice-chip" data-weight="3">3 kg</button>
+                  <button type="button" class="choice-chip" data-weight="5">5 kg</button>
+                </div>
+              </div>
+
+              <div class="sub-row two-col">
+                <div>
+                  <label class="field-label">Tiers</label>
+                  <div class="chip-row" id="csTierGroup">
+                    <button type="button" class="choice-chip active" data-tiers="1">1 Tier</button>
+                    <button type="button" class="choice-chip" data-tiers="2">2 Tiers</button>
+                    <button type="button" class="choice-chip" data-tiers="3">3 Tiers</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label">Shape</label>
+                  <div class="chip-row" id="csShapeGroup">
+                    <button type="button" class="choice-chip active" data-shape="round">Round</button>
+                    <button type="button" class="choice-chip" data-shape="heart">Heart</button>
+                    <button type="button" class="choice-chip" data-shape="square">Square</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Sponge, Filling & Frosting -->
+            <div class="control-group">
+              <div class="control-head">
+                <span class="step-num">02</span>
+                <h3>Flavour, Filling &amp; Finish</h3>
+              </div>
+              <div class="two-col">
+                <div>
+                  <label class="field-label" for="csFlavor">Sponge Flavour</label>
+                  <select id="csFlavor" class="form-input">
+                    <option value="Kesar Elaichi & Pistachio" data-rate="1399">Kesar Elaichi &amp; Pistachio (₹1,399/kg)</option>
+                    <option value="Shahi Rasmalai" data-rate="1499">Shahi Rasmalai (₹1,499/kg)</option>
+                    <option value="Belgian Dark Chocolate" data-rate="1299">Belgian Dark Chocolate (₹1,299/kg)</option>
+                    <option value="Ratnagiri Alphonso Mango" data-rate="1349">Ratnagiri Alphonso Mango (₹1,349/kg)</option>
+                    <option value="Red Velvet Cream Cheese" data-rate="1249">Red Velvet Cream Cheese (₹1,249/kg)</option>
+                    <option value="Paan Gulkand Pistachio" data-rate="1399">Paan Gulkand Pistachio (₹1,399/kg)</option>
+                    <option value="Gulab Jamun Rabri" data-rate="1449">Gulab Jamun Rabri (₹1,449/kg)</option>
+                    <option value="Lotus Biscoff Caramel" data-rate="1499">Lotus Biscoff Caramel (₹1,499/kg)</option>
+                    <option value="Roasted Butterscotch Praline" data-rate="1099">Roasted Butterscotch Praline (₹1,099/kg)</option>
+                    <option value="South Indian Filter Coffee" data-rate="1199">South Indian Filter Coffee (₹1,199/kg)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="csFilling">Inner Filling</label>
+                  <select id="csFilling" class="form-input">
+                    <option value="Saffron Rabri Cream" data-price="120">Saffron Rabri Cream (+₹120)</option>
+                    <option value="Whipped Vanilla Chantilly" data-price="0">Whipped Vanilla Chantilly (Free)</option>
+                    <option value="Dark Chocolate Ganache" data-price="100">Dark Chocolate Ganache (+₹100)</option>
+                    <option value="Alphonso Mango Compote" data-price="130">Alphonso Mango Compote (+₹130)</option>
+                    <option value="Caramelized Cashew Praline" data-price="90">Caramelized Cashew Praline (+₹90)</option>
+                    <option value="Rose Gulkand Mascarpone" data-price="140">Rose Gulkand Mascarpone (+₹140)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="sub-row">
+                <label class="field-label">Frosting Colour Theme</label>
+                <div class="swatch-row" id="csColorGroup">
+                  <button type="button" class="swatch active" data-color="#F7EFE2" data-name="Ivory Cream" style="--sw:#F7EFE2" title="Ivory Cream"></button>
+                  <button type="button" class="swatch" data-color="#F0C77B" data-name="Kesar Gold" style="--sw:#F0C77B" title="Kesar Gold"></button>
+                  <button type="button" class="swatch" data-color="#EAC5C2" data-name="Blush Rose" style="--sw:#EAC5C2" title="Blush Rose"></button>
+                  <button type="button" class="swatch" data-color="#B9CEB8" data-name="Pistachio Sage" style="--sw:#B9CEB8" title="Pistachio Sage"></button>
+                  <button type="button" class="swatch" data-color="#5B392C" data-name="Belgian Cocoa" style="--sw:#5B392C" title="Belgian Cocoa"></button>
+                  <button type="button" class="swatch" data-color="#D4CBE5" data-name="Lavender Mist" style="--sw:#D4CBE5" title="Lavender Mist"></button>
+                </div>
+              </div>
+
+              <div class="sub-row two-col">
+                <div>
+                  <label class="field-label">Glaze / Drip Finish</label>
+                  <div class="chip-row" id="csDripGroup">
+                    <button type="button" class="choice-chip active" data-drip="none" data-price="0">Clean Matte</button>
+                    <button type="button" class="choice-chip" data-drip="#3C1E14" data-label="Choco Drip" data-price="110">Choco Drip</button>
+                    <button type="button" class="choice-chip" data-drip="#C98A2C" data-label="Caramel Drip" data-price="120">Caramel Drip</button>
+                    <button type="button" class="choice-chip" data-drip="#E89D24" data-label="Mango Glaze" data-price="130">Mango Glaze</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label">Sweetness Level</label>
+                  <div class="chip-row" id="csSweetGroup">
+                    <button type="button" class="choice-chip" data-sweet="Lightly Sweet">Light</button>
+                    <button type="button" class="choice-chip active" data-sweet="Regular">Regular</button>
+                    <button type="button" class="choice-chip" data-sweet="Rich & Indulgent">Rich</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Toppings, Message & Reference Upload -->
+            <div class="control-group">
+              <div class="control-head">
+                <span class="step-num">03</span>
+                <h3>Toppings, Message &amp; Inspiration Photo</h3>
+              </div>
+
+              <label class="field-label">Signature Toppings (select any)</label>
+              <div class="check-chips" id="csToppingsGroup">
+                <button type="button" class="choice-chip active" data-topping="Pistachio & Rose" data-price="90">Pistachio &amp; Rose (+₹90)</button>
+                <button type="button" class="choice-chip" data-topping="Edible Gold Leaf" data-price="250">24K Gold Leaf (+₹250)</button>
+                <button type="button" class="choice-chip" data-topping="Mini Rasmalai" data-price="180">Mini Rasmalai (+₹180)</button>
+                <button type="button" class="choice-chip" data-topping="Fresh Berries" data-price="200">Fresh Berries (+₹200)</button>
+                <button type="button" class="choice-chip" data-topping="Chocolate Curls" data-price="100">Choco Curls (+₹100)</button>
+                <button type="button" class="choice-chip" data-topping="Marigold & Floral" data-price="160">Fresh Florals (+₹160)</button>
+              </div>
+
+              <div class="sub-row two-col">
+                <div>
+                  <label class="field-label" for="csMessage">Message on Cake Board <span class="char-count" id="csMsgCount">15/35</span></label>
+                  <input type="text" id="csMessage" class="form-input" maxlength="35" value="Happy Birthday!" placeholder="e.g. Happy Anniversary Di & Jiju" />
+                </div>
+                <div>
+                  <label class="field-label" for="csSlot">Preferred Delivery Slot</label>
+                  <select id="csSlot" class="form-input">
+                    <option value="Standard (10 AM - 6 PM)" data-price="0">Standard 10 AM – 6 PM (Free)</option>
+                    <option value="Express (2 Hours)" data-price="149">Express 2-Hour Delivery (+₹149)</option>
+                    <option value="Midnight (11 PM - 12 AM)" data-price="199">Midnight Surprise 11 PM – 12 AM (+₹199)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Customer Reference Cake Photo Upload -->
+              <div class="sub-row">
+                <label class="field-label">Upload Your Cake Design / Photo Print Reference (Optional)</label>
+                <div class="dropzone compact" id="studioDropzone" tabindex="0" role="button" aria-label="Upload cake design reference image">
+                  <input type="file" id="studioRefInput" accept="image/*" hidden />
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M12 16V4m0 0-4 4m4-4 4 4"/>
+                    <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                  </svg>
+                  <div>
+                    <strong>Drop a cake photo here or <span>browse</span></strong>
+                    <small>JPG, PNG or WEBP · Our pastry chef will recreate this style &amp; attach it to your order</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sub-row">
+                <label class="field-label">Celebration Add-ons</label>
+                <div class="check-chips" id="csAddonsGroup">
+                  <button type="button" class="choice-chip" data-addon="Sparkler Candle" data-price="60">Sparkler (+₹60)</button>
+                  <button type="button" class="choice-chip" data-addon="Handwritten Card" data-price="50">Gift Card (+₹50)</button>
+                  <button type="button" class="choice-chip" data-addon="Rose Bouquet" data-price="399">Rose Bouquet (+₹399)</button>
+                  <button type="button" class="choice-chip" data-addon="Artisan Chocolate Box" data-price="299">Choco Box (+₹299)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Owner / Studio Cake Image Upload Manager -->
+    <section class="section upload-section" id="upload-studio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Bakery Owner Upload Studio</span>
+            <h2>Upload &amp; Manage Your Cake Images</h2>
+            <p class="section-sub">Add real photos of your cakes to the live store catalog and showcase gallery, or swap any demo image below. Everything saves right in your browser (localStorage).</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="resetDemoBtn">Reset Demo Data</button>
+          </div>
+        </div>
+
+        <div class="upload-shell">
+          <div class="upload-tabs" role="tablist">
+            <button type="button" class="upload-tab active" data-utab="add-cake" role="tab">Upload New Cake to Menu</button>
+            <button type="button" class="upload-tab" data-utab="bulk-gallery" role="tab">Bulk Upload to Gallery</button>
+            <button type="button" class="upload-tab" data-utab="manage-photos" role="tab">Replace Existing Cake Photos</button>
+          </div>
+
+          <!-- Tab 1: Upload New Cake -->
+          <div class="upload-panel active" id="panel-add-cake">
+            <form id="addCakeForm" class="upload-form-grid">
+              <div class="upload-drop-col">
+                <div class="dropzone tall" id="newCakeDropzone" tabindex="0" role="button" aria-label="Upload cake photo">
+                  <input type="file" id="newCakeFileInput" accept="image/*" hidden />
+                  <div class="dropzone-empty" id="newCakeDropEmpty">
+                    <div class="upload-circle">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <path d="M12 16V4m0 0-4 4m4-4 4 4"/>
+                        <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                      </svg>
+                    </div>
+                    <strong>Drag &amp; drop your cake photo</strong>
+                    <p>or <span>click to browse</span> from your computer / phone</p>
+                    <small>Auto-optimized &amp; saved locally · Supports PNG, JPG, WEBP</small>
+                  </div>
+                  <div class="dropzone-preview" id="newCakePreviewWrap" hidden>
+                    <img id="newCakePreviewImg" alt="Preview of uploaded cake" />
+                    <button type="button" class="preview-clear-btn" id="clearNewCakePhotoBtn">Change Photo</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="upload-fields-col">
+                <div class="two-col">
+                  <div>
+                    <label class="field-label" for="ucName">Cake Name *</label>
+                    <input type="text" id="ucName" class="form-input" placeholder="e.g. Motichoor Rabri Tres Leches" required />
+                  </div>
+                  <div>
+                    <label class="field-label" for="ucPrice">Price for 0.5 kg (₹) *</label>
+                    <input type="number" id="ucPrice" class="form-input" min="199" max="50000" step="1" placeholder="899" required />
+                  </div>
+                </div>
+
+                <div class="two-col">
+                  <div>
+                    <label class="field-label" for="ucCategory">Category</label>
+                    <select id="ucCategory" class="form-input">
+                      <option value="Indian Fusion">Indian Fusion</option>
+                      <option value="Chocolate & Truffle">Chocolate &amp; Truffle</option>
+                      <option value="Fruit & Fresh Cream">Fruit &amp; Fresh Cream</option>
+                      <option value="Celebration Tiers">Celebration Tiers</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="ucBadge">Highlight Tag</label>
+                    <select id="ucBadge" class="form-input">
+                      <option value="New Upload">New Upload</option>
+                      <option value="Bestseller">Bestseller</option>
+                      <option value="Chef's Special">Chef's Special</option>
+                      <option value="Festive Edition">Festive Edition</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="field-label" for="ucDesc">Flavour Notes / Description</label>
+                  <textarea id="ucDesc" class="form-input" rows="3" placeholder="e.g. Soft cardamom sponge soaked in saffron milk, layered with roasted pistachios &amp; delicate rose petals."></textarea>
+                </div>
+
+                <div class="inline-form-row">
+                  <div class="diet-radio-group">
+                    <label class="radio-pill">
+                      <input type="radio" name="ucDiet" value="eggless" checked />
+                      <span><span class="veg-dot-icon"></span> Eggless</span>
+                    </label>
+                    <label class="radio-pill">
+                      <input type="radio" name="ucDiet" value="egg" />
+                      <span><span class="nonveg-dot-icon"></span> Contains Egg</span>
+                    </label>
+                  </div>
+                  <label class="checkbox-inline">
+                    <input type="checkbox" id="ucAlsoGallery" checked />
+                    <span>Also feature in Gallery</span>
+                  </label>
+                </div>
+
+                <div class="form-submit-row">
+                  <button type="submit" class="btn btn-primary btn-lg">Publish Cake to Store</button>
+                  <span class="storage-hint" id="storageHint">Stored locally in browser</span>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tab 2: Bulk Upload Gallery -->
+          <div class="upload-panel" id="panel-bulk-gallery" hidden>
+            <div class="dropzone multi" id="bulkGalleryDropzone" tabindex="0" role="button" aria-label="Upload multiple cake showcase images">
+              <input type="file" id="bulkGalleryInput" accept="image/*" multiple hidden />
+              <div class="upload-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="3" y="5" width="14" height="12" rx="2"/>
+                  <path d="M7 19h12a2 2 0 0 0 2-2V9"/>
+                  <path d="M10 11v4m-2-2h4"/>
+                </svg>
+              </div>
+              <strong>Upload Multiple Cake Photos at Once</strong>
+              <p>Drag &amp; drop up to 8 images here or <span>select files</span> to populate your Gallery Showcase instantly.</p>
+              <small>Perfect for adding wedding portfolios, festive hampers, and customer orders</small>
+            </div>
+            <div class="bulk-caption-row">
+              <label class="field-label" for="bulkCategorySelect">Tag uploaded photos as:</label>
+              <select id="bulkCategorySelect" class="form-input" style="max-width: 240px;">
+                <option value="Custom Order">Custom Order</option>
+                <option value="Shaadi & Engagement">Shaadi &amp; Engagement</option>
+                <option value="Birthday Surprise">Birthday Surprise</option>
+                <option value="Festive Special">Festive Special</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tab 3: Manage & Replace Existing Photos -->
+          <div class="upload-panel" id="panel-manage-photos" hidden>
+            <p class="panel-note">Click <strong>Upload Photo</strong> on any cake below to replace its demo image with your own real bakery photo. Updates appear immediately across the whole website.</p>
+            <div class="manage-grid" id="managePhotosGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Showcase Gallery -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Fresh From Our Studio</span>
+            <h2>Celebration Cake Gallery</h2>
+            <p class="section-sub">A look at our signature finishes and custom creations uploaded by the studio.</p>
+          </div>
+          <a href="#upload-studio" class="btn btn-outline btn-sm">+ Add Photos</a>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Pan-India Delivery & Pincode Checker -->
+    <section class="section delivery-section" id="delivery">
+      <div class="container">
+        <div class="delivery-card">
+          <div class="delivery-left">
+            <span class="section-kicker">Pan-India Cold-Chain Delivery</span>
+            <h2>Check Delivery &amp; Midnight Slots in Your City</h2>
+            <p>Temperature-controlled vans keep delicate mousse, whipped cream, and Rasmalai cakes chilled right to your doorstep.</p>
+            <form class="pincode-form" id="pincodeForm">
+              <input type="text" id="pincodeInput" class="form-input" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit Indian pincode (e.g. 400001)" />
+              <button type="submit" class="btn btn-primary">Check</button>
+            </form>
+            <div class="pincode-result" id="pincodeResult" hidden></div>
+
+            <div class="city-pills" id="cityPills">
+              <button type="button" class="city-pill active" data-city="Mumbai" data-pin="400001">Mumbai</button>
+              <button type="button" class="city-pill" data-city="Delhi NCR" data-pin="110001">Delhi NCR</button>
+              <button type="button" class="city-pill" data-city="Bengaluru" data-pin="560001">Bengaluru</button>
+              <button type="button" class="city-pill" data-city="Hyderabad" data-pin="500001">Hyderabad</button>
+              <button type="button" class="city-pill" data-city="Pune" data-pin="411001">Pune</button>
+              <button type="button" class="city-pill" data-city="Chennai" data-pin="600001">Chennai</button>
+              <button type="button" class="city-pill" data-city="Kolkata" data-pin="700001">Kolkata</button>
+              <button type="button" class="city-pill" data-city="Ahmedabad" data-pin="380001">Ahmedabad</button>
+              <button type="button" class="city-pill" data-city="Jaipur" data-pin="302001">Jaipur</button>
+            </div>
+          </div>
+
+          <div class="delivery-promises">
+            <div class="promise-card">
+              <span class="promise-icon">❄️</span>
+              <strong>Chilled Vans</strong>
+              <p>Kept at 4°C across humid summers and monsoon traffic.</p>
+            </div>
+            <div class="promise-card">
+              <span class="promise-icon">🌙</span>
+              <strong>Midnight Surprise</strong>
+              <p>Sharp 11:00 PM – 12:00 AM doorstep deliveries.</p>
+            </div>
+            <div class="promise-card">
+              <span class="promise-icon">🟢</span>
+              <strong>True Eggless Kitchen</strong>
+              <p>Dedicated baking stations for eggless &amp; Jain orders.</p>
+            </div>
+            <div class="promise-card">
+              <span class="promise-icon">💳</span>
+              <strong>UPI &amp; COD Ready</strong>
+              <p>GPay, PhonePe, Paytm, RuPay, cards &amp; cash on delivery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="section-kicker">Loved Across India</span>
+          <h2>Stories From Our Celebrations</h2>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“Ordered the eggless Rasmalai cake for my parents’ 25th anniversary in Bandra. Not overly sweet, smelled like real Kashmiri kesar, and arrived chilled right at 11:30 PM!”</p>
+            <footer>
+              <strong>Meera &amp; Siddharth Kulkarni</strong>
+              <span>Mumbai · Shahi Rasmalai (1.5 kg)</span>
+            </footer>
+          </article>
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“I uploaded a reference photo in the Custom Studio for my sister’s sangeet cake. The two-tier buttercream finish matched it beautifully and our whole Jain family loved it.”</p>
+            <footer>
+              <strong>Ananya Nair</strong>
+              <span>Bengaluru · Custom 2-Tier Cake</span>
+            </footer>
+          </article>
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“The Alphonso Mango and Belgian Truffle cakes were the stars of our Diwali house party. Packaging felt like a boutique gifting box with sparkler candles included.”</p>
+            <footer>
+              <strong>Priya Kapoor</strong>
+              <span>Gurugram · Mango &amp; Truffle Combo</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modern Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand light">
+          <span class="brand-text">
+            <strong>Kesar &amp; Crumb</strong>
+            <small>Artisan Patisserie · India</small>
+          </span>
+        </div>
+        <p>Handcrafted modern Indian cakes baked fresh with real saffron, seasonal Alphonso mango, Belgian couverture, and zero shortcuts.</p>
+        <div class="fssai-note">Demo Storefront · FSSAI Lic. (Demo): 1152400100XXXX</div>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#menu">Signature Cakes</a></li>
+          <li><a href="#custom-studio">Custom Cake Studio</a></li>
+          <li><a href="#upload-studio">Upload Cake Images</a></li>
+          <li><a href="#gallery">Studio Gallery</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Cities Served</h4>
+        <ul>
+          <li>Mumbai &amp; Navi Mumbai</li>
+          <li>Delhi, Gurugram &amp; Noida</li>
+          <li>Bengaluru &amp; Hyderabad</li>
+          <li>Pune, Chennai, Kolkata, Jaipur</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Order Support</h4>
+        <ul>
+          <li>📞 +91 98200 12345 (Demo)</li>
+          <li>✉️ hello@kesarandcrumb.in</li>
+          <li>🕘 Open Daily · 9 AM – 11:30 PM IST</li>
+        </ul>
+        <div class="payment-badges">
+          <span>UPI</span><span>GPay</span><span>PhonePe</span><span>RuPay</span><span>Cards</span><span>COD</span>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Kesar &amp; Crumb Patisserie (Demo Data · Uploaded photos persist locally in your browser)</span>
+      <span>Made for Indian Celebrations</span>
+    </div>
+  </footer>
+
+  <!-- Product Quick-Customize Modal -->
+  <div class="modal-backdrop" id="productModalBackdrop" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <button type="button" class="modal-close" id="closeProductModalBtn" aria-label="Close modal">×</button>
+      <div class="product-modal-grid">
+        <div class="pm-media">
+          <img id="pmImg" src="" alt="" />
+          <div class="pm-plaque-preview" id="pmPlaquePreview" hidden></div>
+          <label class="pm-photo-note" for="pmRefUpload">
+            <input type="file" id="pmRefUpload" accept="image/*" hidden />
+            <span id="pmRefLabel">📷 Optional: Upload photo print / reference</span>
+          </label>
+        </div>
+
+        <div class="pm-body">
+          <div class="pm-meta-top">
+            <span id="pmDietTag" class="diet-pill"></span>
+            <span id="pmRating" class="rating-pill"></span>
+          </div>
+          <h2 id="pmTitle"></h2>
+          <p id="pmDesc" class="pm-desc"></p>
+
+          <div class="pm-options">
+            <div>
+              <label class="field-label">Preference</label>
+              <div class="chip-row" id="pmDietChoices">
+                <button type="button" class="choice-chip active" data-diet="Eggless"><span class="veg-dot-icon"></span> Eggless</button>
+                <button type="button" class="choice-chip" data-diet="With Egg"><span class="nonveg-dot-icon"></span> With Egg</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label">Select Weight</label>
+              <div class="chip-row" id="pmWeightChoices">
+                <button type="button" class="choice-chip active" data-weight="0.5" data-mult="1">0.5 kg</button>
+                <button type="button" class="choice-chip" data-weight="1" data-mult="1.85">1 kg</button>
+                <button type="button" class="choice-chip" data-weight="1.5" data-mult="2.7">1.5 kg</button>
+                <button type="button" class="choice-chip" data-weight="2" data-mult="3.5">2 kg</button>
+                <button type="button" class="choice-chip" data-weight="3" data-mult="5.1">3 kg</button>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div>
+                <label class="field-label">Shape</label>
+                <div class="chip-row" id="pmShapeChoices">
+                  <button type="button" class="choice-chip active" data-shape="Round">Round</button>
+                  <button type="button" class="choice-chip" data-shape="Heart">Heart (+₹120)</button>
+                  <button type="button" class="choice-chip" data-shape="Square">Square (+₹80)</button>
+                </div>
+              </div>
+              <div>
+                <label class="field-label">Sweetness</label>
+                <div class="chip-row" id="pmSweetChoices">
+                  <button type="button" class="choice-chip" data-sweet="Less Sweet">Less</button>
+                  <button type="button" class="choice-chip active" data-sweet="Regular">Regular</button>
+                  <button type="button" class="choice-chip" data-sweet="Sugar-Free">Sugar-Free</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="pmMessage">Message on Cake (Optional)</label>
+              <input type="text" id="pmMessage" class="form-input" maxlength="35" placeholder="e.g. Happy Birthday Aarav!" />
+            </div>
+
+            <div class="two-col">
+              <div>
+                <label class="field-label" for="pmDate">Delivery Date</label>
+                <input type="date" id="pmDate" class="form-input" />
+              </div>
+              <div>
+                <label class="field-label" for="pmSlot">Delivery Slot</label>
+                <select id="pmSlot" class="form-input">
+                  <option value="Standard (10 AM - 6 PM)" data-price="0">Standard (Free)</option>
+                  <option value="Express (2 Hrs)" data-price="149">Express 2-Hr (+₹149)</option>
+                  <option value="Midnight (11 PM - 12 AM)" data-price="199">Midnight (+₹199)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label">Add-ons</label>
+              <div class="check-chips" id="pmAddonsChoices">
+                <button type="button" class="choice-chip" data-addon="Sparkler Candle" data-price="60">Sparkler (+₹60)</button>
+                <button type="button" class="choice-chip" data-addon="Greeting Card" data-price="50">Card (+₹50)</button>
+                <button type="button" class="choice-chip" data-addon="Wooden Server" data-price="40">Server (+₹40)</button>
+                <button type="button" class="choice-chip" data-addon="Red Rose Bouquet" data-price="399">Roses (+₹399)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pm-footer">
+            <div class="pm-price-box">
+              <small>Total (incl. taxes)</small>
+              <strong id="pmTotalPrice">₹0</strong>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" id="pmAddToCartBtn">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3>Your Celebration Bag</h3>
+        <small id="cartSubLabel">0 items</small>
+      </div>
+      <button type="button" class="modal-close static" id="closeCartBtn" aria-label="Close bag">×</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-foot" id="cartFooter">
+      <div class="promo-row">
+        <input type="text" id="promoInput" class="form-input" placeholder="Promo code (MITHAS10 / FIRSTCAKE)" />
+        <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn">Apply</button>
+      </div>
+      <div class="promo-msg" id="promoMsg" hidden></div>
+
+      <div class="price-breakdown compact">
+        <div class="price-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+        <div class="price-row" id="cartDiscountRow" hidden><span>Discount</span><span class="green" id="cartDiscount">-₹0</span></div>
+        <div class="price-row"><span>Delivery</span><span id="cartDelivery">Free</span></div>
+        <div class="price-row"><span>GST (5%)</span><span id="cartGst">₹0</span></div>
+        <div class="price-row total"><span>Grand Total</span><strong id="cartTotal">₹0</strong></div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-lg btn-block" id="proceedCheckoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutBackdrop" hidden>
+    <div class="modal modal-md" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+      <button type="button" class="modal-close" id="closeCheckoutBtn" aria-label="Close checkout">×</button>
+
+      <!-- Form State -->
+      <div id="checkoutFormView">
+        <div class="modal-head">
+          <span class="section-kicker">Demo Checkout · India</span>
+          <h2 id="coTitle">Delivery &amp; Payment</h2>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form">
+          <div class="two-col">
+            <div>
+              <label class="field-label" for="coName">Recipient Full Name *</label>
+              <input type="text" id="coName" class="form-input" placeholder="e.g. Rohan Deshmukh" required />
+            </div>
+            <div>
+              <label class="field-label" for="coPhone">Mobile Number (+91) *</label>
+              <input type="tel" id="coPhone" class="form-input" pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" required />
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <label class="field-label" for="coCity">City *</label>
+              <select id="coCity" class="form-input" required>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Delhi NCR">Delhi NCR</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Pune">Pune</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Kolkata">Kolkata</option>
+                <option value="Ahmedabad">Ahmedabad</option>
+                <option value="Jaipur">Jaipur</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="coPin">Pincode *</label>
+              <input type="text" id="coPin" class="form-input" pattern="[0-9]{6}" maxlength="6" placeholder="400050" required />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="coAddress">Flat / Society / Street &amp; Landmark *</label>
+            <textarea id="coAddress" class="form-input" rows="2" placeholder="e.g. 402 Lotus Heights, Linking Road, Near Bandra Station" required></textarea>
+          </div>
+
+          <div>
+            <label class="field-label">Payment Method (Demo)</label>
+            <div class="payment-options">
+              <label class="pay-card active">
+                <input type="radio" name="payMethod" value="UPI (GPay / PhonePe / Paytm)" checked />
+                <span><strong>UPI</strong><small>GPay, PhonePe, Paytm</small></span>
+              </label>
+              <label class="pay-card">
+                <input type="radio" name="payMethod" value="Card (Visa / Master / RuPay)" />
+                <span><strong>Card</strong><small>Credit, Debit, RuPay</small></span>
+              </label>
+              <label class="pay-card">
+                <input type="radio" name="payMethod" value="Net Banking" />
+                <span><strong>NetBanking</strong><small>HDFC, ICICI, SBI &amp; more</small></span>
+              </label>
+              <label class="pay-card">
+                <input type="radio" name="payMethod" value="Cash on Delivery" />
+                <span><strong>COD</strong><small>Pay on arrival (+₹40)</small></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="checkout-total-bar">
+            <div>
+              <small>Amount Payable</small>
+              <strong id="coPayAmount">₹0</strong>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Place Order</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success State -->
+      <div id="checkoutSuccessView" class="order-success" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <span class="section-kicker">Order Confirmed (Demo)</span>
+        <h2>Dhanyavaad! Your cake is booked.</h2>
+        <p class="order-id-pill">Order ID: <strong id="successOrderId">#KC-000000</strong></p>
+        <p id="successDetailsText"></p>
+        <button type="button" class="btn btn-primary btn-lg" id="successDoneBtn">Back to Store</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxBackdrop" hidden>
+    <div class="modal modal-lightbox" role="dialog" aria-modal="true" aria-label="Cake photo viewer">
+      <button type="button" class="modal-close" id="closeLightboxBtn" aria-label="Close viewer">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <div>
+          <span class="section-kicker" id="lightboxTag"></span>
+          <h3 id="lightboxTitle"></h3>
+        </div>
+        <a href="#custom-studio" class="btn btn-primary btn-sm" id="lightboxOrderBtn">Customise Similar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden reusable file input for replacing any cake card photo -->
+  <input type="file" id="swapCakeFileInput" accept="image/*" hidden />
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
